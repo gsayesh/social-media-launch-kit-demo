@@ -52,7 +52,7 @@ h2{font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.03em;font-
 .dots{display:flex;justify-content:center;gap:6px;padding:12px 0 4px}
 .dots i{width:8px;height:8px;border-radius:50%;background:#0b0b0c33}
 .dots .on{background:#0b0b0c;width:22px;border-radius:4px}
-.cap{margin:4px 18px 16px;font-size:16px;line-height:1.42;height:69px;overflow:hidden}
+.cap{margin:4px 18px 16px;font-size:16px;line-height:1.42;height:92px;overflow:hidden}
 .cap.all{height:150px;overflow-y:auto;white-space:pre-line}
 .cap button{border:0;background:none;padding:0 4px;font-weight:700;color:#55585c;min-height:24px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:430px;margin-left:auto}
