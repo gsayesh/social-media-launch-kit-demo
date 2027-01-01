@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-brand="queen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social media launch kit: two brands, ready to post</title>
+<meta name="description" content="Carousels, single posts, stories and captions for a beauty contest and a veterinary practice. Type a name and the templates change at once.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/posts/avatar.webp">
+<link rel="preload" href="assets/fonts/flex-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/graphics.css">
+<link rel="stylesheet" href="assets/page.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="intro">
+      <div class="switch" role="group" aria-label="Choose a brand">
+        <button type="button" data-set="queen" aria-pressed="true"><b>Queen Side Up</b><span>Beauty contest</span></button>
+        <button type="button" data-set="harkwell" aria-pressed="false"><b>Harkwell</b><span>Vet practice</span></button>
+      </div>
+      <h1><span class="h-queen" aria-hidden="true"><span class="t" data-grow="1">MADE TO STOP</span><span class="t" data-grow="1">THE THUMB.</span><span class="t" data-grow="1">READY TO POST.</span></span><span class="h-hark">Made to stop <br>the thumb. <br>Ready to post.</span></h1>
+      <p class="lead" id="lead"></p>
+      <a class="go" href="#editor" id="go">Put your name on a card</a>
+    </div>
+    <div class="phone" id="phone" aria-roledescription="carousel" aria-label="Post preview">
+      <div class="who"><img id="ava" alt="" width="44" height="44"><b id="who"></b><span id="count" class="count" aria-live="polite"></span></div>
+      <div class="view"><div class="track" id="track" tabindex="0"></div>
+        <button class="arrow prev" id="prev" type="button" aria-label="Previous slide"></button>
+        <button class="arrow next" id="next" type="button" aria-label="Next slide"></button>
+        <button class="turn" id="turn" type="button">Turn it</button>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="cap" id="cap"></p>
+    </div>
+    <div class="profile"><div class="grid" id="grid"></div><p class="hint" id="gridhint"></p></div>
+  </div>
+</header>
+
+<main>
+<section class="editor" id="editor" aria-labelledby="ed-h">
+  <div class="wrap">
+    <h2 id="ed-h">Type a name. Three posts change.</h2>
+    <p class="sub">The letters stretch until the name fills the card. Your photo stays in this browser, nothing is uploaded.</p>
+    <div class="bench">
+      <div class="outs" id="outs">
+        <figure><div class="out" data-out="finalist"></div><figcaption><b>Finalist card</b><button type="button" data-save="finalist">Save PNG<small>1080 × 1350</small></button></figcaption></figure>
+        <figure><div class="out tall" data-out="story"></div><figcaption><b>Story</b><button type="button" data-save="story">Save PNG<small>1080 × 1920</small></button></figcaption></figure>
+        <figure><div class="out" data-out="winner"></div><figcaption><b>Winner</b><button type="button" data-save="winner">Save PNG<small>1080 × 1350</small></button></figcaption></figure>
+      </div>
+      <form class="form" id="form" autocomplete="off">
+        <label class="big">Name<input name="name" maxlength="48" value="Your Name" spellcheck="false" enterkeyhint="done"></label>
+        <div class="chips" id="names" role="group" aria-label="Try a difficult name"></div>
+        <div class="two">
+          <label>City<input name="city" maxlength="40" value="Savannah, Georgia" spellcheck="false"></label>
+          <label>Queen of …<input name="of" maxlength="30" value="loud lipstick"></label>
+        </div>
+        <div class="two">
+          <fieldset><legend>Card number</legend><div class="nums" id="nums"></div></fieldset>
+          <label>Last day to vote<input name="date" type="date" value="2027-02-23"></label>
+        </div>
+        <fieldset><legend>Photo</legend>
+          <div class="pics" id="pics"><label class="drop" id="drop"><input type="file" name="photo" accept="image/*"><span>Your photo</span></label></div>
+        </fieldset>
+        <div class="slides3">
+          <label>Closer<input type="range" name="zoom" min="1" max="3" step="0.01" value="1"></label>
+          <label>Left, right<input type="range" name="x" min="0" max="1" step="0.005" value="0.5"></label>
+          <label>Up, down<input type="range" name="y" min="0" max="1" step="0.005" value="0.5"></label>
+        </div>
+        <p class="note" id="status" role="status">The four preset pictures are stock close-ups, not contestants.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="caps" id="captions" aria-labelledby="cap-h">
+  <div class="wrap">
+    <h2 id="cap-h">The words are written, too.</h2>
+    <p class="sub">Dark is what people see before “more”. That line has to work alone.</p>
+    <div class="reader">
+      <div class="list" id="list" role="group" aria-label="Posts"></div>
+      <article class="sheet" id="sheet"></article>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <h2 id="plan-h">Four weeks at a glance.</h2>
+    <p class="sub" id="plansub"></p>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<section class="facts" id="facts" aria-labelledby="f-h">
+  <div class="wrap">
+    <h2 id="f-h">The plain facts.</h2>
+    <div class="cols" id="factcols"><div>
+<h3>Sizes, checked for 2027</h3>
+<table>
+<tr><th scope="col">Where</th><th scope="col">Size</th><th scope="col">What to know</th></tr>
+<tr><td>Instagram post, carousel</td><td>1080 × 1350</td><td>The profile grid shows 3:4, so it hides 34 px on each side. Up to 20 slides.</td></tr>
+<tr><td>Instagram story</td><td>1080 × 1920</td><td>The top 14% and the bottom 20% stay free of text.</td></tr>
+<tr><td>Facebook post</td><td>4:5, same file</td><td>Cut after about 125 characters.</td></tr>
+<tr><td>LinkedIn post</td><td>1080 × 1350</td><td>Cut after about 140 characters. 3,000 at most.</td></tr>
+</table>
+<p class="src">Read on January 1, 2027: <a href="https://buffer.com/resources/instagram-image-size/" rel="noopener">Buffer</a> (Dec 28, 2026), <a href="https://blog.hootsuite.com/social-media-image-sizes-guide/" rel="noopener">Hootsuite</a> (Dec 22, 2026), <a href="https://www.facebook.com/help/instagram/2281642782069520" rel="noopener">Instagram Help Center</a> on the free zones of boosted stories, <a href="https://www.linkedin.com/help/lms/answer/a527229" rel="noopener">LinkedIn Help</a>, <a href="https://sproutsocial.com/insights/facebook-marketing-for-small-business/" rel="noopener">Sprout Social</a> (Sep 22, 2026). No platform publishes the point where it cuts a text, so those numbers are estimates. For story ads Meta asks for 35% at the bottom: the finalist story keeps to that as well.</p>
+</div>
+<div>
+<h3>What you get at the end</h3>
+<ul>
+<li>Every post as PNG in its real size, named and sorted by date.</li>
+<li>All captions as text, one per platform.</li>
+<li>The templates as an editor like the one above, so you can make next month’s cards yourself.</li>
+<li>If you work in Canva: the graphics as PDF, one of the formats it imports.</li>
+</ul>
+<p class="src">Canva’s help pages say that it imports PDF (up to 300 MB and 500 pages), PowerPoint, Photoshop and Illustrator files, and that missing fonts may be replaced: <a href="https://www.canva.com/help/pdf-import/" rel="noopener">PDF</a>, <a href="https://www.canva.com/help/powerpoint-import/" rel="noopener">PowerPoint</a>, <a href="https://www.canva.com/help/ai-import/" rel="noopener">Photoshop, Illustrator</a> (read January 1, 2027, pages show no date). This kit was not tested inside Canva.</p>
+</div>
+<div>
+<h3>From the first idea to the last post</h3>
+<ol>
+<li><b>One sentence.</b> What should people do, and why should they care?</li>
+<li><b>One idea, three posts.</b> You see the look on real posts, not on a mood board.</li>
+<li><b>Your corrections.</b> We fix the idea before the rest is made.</li>
+<li><b>The whole set.</b> All slides, stories and captions, each checked at its real size.</li>
+<li><b>The calendar.</b> What goes out when, with the reason for each day.</li>
+<li><b>Next month.</b> You change name, photo and date. The design stays.</li>
+</ol>
+</div>
+<div>
+<h3>What is invented</h3>
+<p>Queen Side Up and Harkwell do not exist. Their names, dates, rules, animals’ names and captions are made up for this sample. Nobody in the pictures takes part in a contest or is a patient. A web search on January 1, 2027 found no contest and no practice with these names; that is not a trademark search.</p>
+<p>The facts about animals are real. They come from veterinary colleges and associations, listed below.</p>
+</div>
+<div class="wide">
+<h3>Measured, not promised</h3>
+<dl class="nums2">
+<div><dt>graphics checked at real size, 163 pieces of text</dt><dd>30</dd></div>
+<div><dt>smallest type on any post or story</dt><dd>38 px</dd></div>
+<div><dt>lowest contrast of a text against the pixels behind it (4.5 is the usual minimum)</dt><dd>5.2</dd></div>
+<div><dt>from the side to the nearest text; the profile grid hides 34 px</dt><dd>43 px</dd></div>
+<div><dt>names with 2 to 25 letters, set on 180 cards</dt><dd>60</dd></div>
+<div><dt>height of the smallest letter in a name</dt><dd>55 px</dd></div>
+<div><dt>texts cut off, outside the safe zone or touching another line</dt><dd>0</dd></div>
+<div><dt>typeface for the whole contest: one file, stretched from 25 to 151 percent</dt><dd>1</dd></div>
+</dl>
+<p class="src" style="margin-top:22px">A script renders each graphic from the same source as this page, once with and once without its text, and compares the two pictures.</p>
+</div>
+<div class="wide">
+<details><summary>Sources for the animal facts</summary>
+<ul class="cred">
+<li>Pet Dental Health Month in Canada and the US: <a href="https://news.usask.ca/articles/colleges/2021/wcvm-today-brushing-gold-standard-for-pet-dental-health.php" rel="noopener">University of Saskatchewan</a>, 2021</li>
+<li>80 to 90 percent of dogs over three: <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/health-topics/canine-health-information/periodontal-disease" rel="noopener">Cornell University</a></li>
+<li>Chewing on one side: <a href="https://wcvmtoday.usask.ca/articles/2013/preventing-dental-disease-in-your-pet.php" rel="noopener">Western College of Veterinary Medicine</a>, 2013. Dropping food: <a href="https://ebusiness.avma.org/files/productdownloads/petdentalcare_brochure.pdf" rel="noopener">AVMA</a>, 2015</li>
+<li>Cats hide symptoms: <a href="https://vetmed.tamu.edu/news/pet-talk/when-is-your-cat-hiding-illness-or-injury/" rel="noopener">Texas A&amp;M University</a>, 2017. Sleeping and jumping: <a href="https://vetmed.tamu.edu/news/pet-talk/detecting-the-subtle-signs-of-pain/" rel="noopener">Texas A&amp;M</a>, 2019</li>
+<li>Cats: an examination at least once a year, seniors every six months: <a href="https://www.aaha.org/wp-content/uploads/2021/02/2021-aaha-aafp-feline-life-stage-guidelines.pdf" rel="noopener">AAHA/AAFP guidelines</a>, 2021</li>
+<li>Body condition score, ribs felt but not seen: <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/obesity-and-weight-loss-dogs" rel="noopener">Cornell University</a>, 2024; <a href="https://wsava.org/wp-content/uploads/2020/01/Body-Condition-Score-Dog.pdf" rel="noopener">WSAVA chart</a></li>
+<li>Old age is not a disease: <a href="https://www.aaha.org/wp-content/uploads/globalassets/05-pet-health-resources/mobilitymatters.pdf" rel="noopener">AAHA</a>. Stairs and osteoarthritis: <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/osteoarthritis" rel="noopener">Cornell</a>, 2025</li>
+<li>Senior pets once or twice a year: <a href="https://www.aaha.org/wp-content/uploads/2023/01/2023-aaha-senior-care-guidelines-for-dogs-and-cats.pdf" rel="noopener">AAHA guidelines</a>, 2023</li>
+<li>Where ticks sit: <a href="https://wcvmtoday.usask.ca/articles/2014/ticks-101.php" rel="noopener">Western College of Veterinary Medicine</a>, 2014; <a href="https://vetmed.illinois.edu/pet-health-columns/prevent-tick-bites-for-pets-and-people/" rel="noopener">University of Illinois</a>, 2024. Active above 40 °F, about 4 °C: <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/lyme-disease" rel="noopener">Cornell</a></li>
+<li>Rabbit teeth, hiding disease, small droppings: <a href="https://vetmed.illinois.edu/pet-health-columns/dental-problems-pet-rabbits/" rel="noopener">University of Illinois</a>, 2017. Drooling: <a href="https://wcvmtoday.usask.ca/articles/2016/rabbit-dental-health-ever-growing-concern.php" rel="noopener">WCVM</a>, 2016. Yearly check: <a href="https://vetmed.tamu.edu/news/pet-talk/before-adopting-a-pet-rabbit-make-sure-you-are-committed/" rel="noopener">Texas A&amp;M</a>, 2018</li>
+</ul></details>
+<details><summary>Photo and type credits</summary>
+<ul class="cred"><li>Eye, amber: <a href="https://www.pexels.com/photo/2440264/" rel="noopener">Lukáš Dlutko, Pexels</a>. Meet the contest</li><li>Painted eye: <a href="https://www.pexels.com/photo/1172101/" rel="noopener">lil artsy, Pexels</a>. Ink and color, winner</li><li>Hand with red nails: <a href="https://www.pexels.com/photo/34871713/" rel="noopener">Salim Da, Pexels</a>. How to enter</li><li>Eye and freckles: <a href="https://www.pexels.com/photo/17049495/" rel="noopener">Artem Makarov, Pexels</a>. How to enter, finalist, preset</li><li>Lip gloss: <a href="https://www.pexels.com/photo/38880517/" rel="noopener">Sir Maslin, Pexels</a>. How to vote</li><li>Red nails: <a href="https://www.pexels.com/photo/17010955/" rel="noopener">Andrea Mosti, Pexels</a>. How to vote, preset</li><li>Lipstick: <a href="https://www.pexels.com/photo/7810603/" rel="noopener">Ankush Dawar, Pexels</a>. Entries open</li><li>Closed eye: <a href="https://www.pexels.com/photo/13765782/" rel="noopener">Mizuno K, Pexels</a>. Deadline</li><li>Red lips: <a href="https://www.pexels.com/photo/8092988/" rel="noopener">Kaboompics, Pexels</a>. Finalist, story, preset</li><li>Red curls: <a href="https://www.pexels.com/photo/5617364/" rel="noopener">Hebert Santos, Pexels</a>. Finalist, preset</li><li>Brown dog: <a href="https://www.pexels.com/photo/16618531/" rel="noopener">Eduardo López, Pexels</a>. Dental month</li><li>Grey cat: <a href="https://www.pexels.com/photo/31322540/" rel="noopener">Christopher Welsch Leveroni, Pexels</a>. Cats hide it</li><li>Pomeranian: <a href="https://www.pexels.com/photo/7683647/" rel="noopener">KoolShooters, Pexels</a>. All fur?</li><li>Black dog: <a href="https://www.pexels.com/photo/16622311/" rel="noopener">Anya Juárez Tenorio, Pexels</a>. The stairs</li><li>Australian shepherd: <a href="https://www.pexels.com/photo/28802826/" rel="noopener">Crina Doltu, Pexels</a>. Tick check</li><li>Ginger rabbit: <a href="https://www.pexels.com/photo/15288662/" rel="noopener">Nikolett Emmert, Pexels</a>. Rabbit teeth</li></ul>
+<p class="src">All photos: Pexels License, free to use. Cropped, and for the animals the plain studio background was extended. Type: <a href="assets/fonts/OFL-robotoflex.txt">Roboto Flex</a>, <a href="assets/fonts/OFL-youngserif.txt">Young Serif</a>, <a href="assets/fonts/OFL-hankengrotesk.txt">Hanken Grotesk</a>, all under the SIL Open Font License.</p>
+</details>
+</div>
+</div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-label="Post"><div class="dlg" id="dlgin"></div><button type="button" class="x" id="dlgx" aria-label="Close">Close</button></dialog>
+<script type="module" src="assets/page.js"></script>
+</body>
+</html>

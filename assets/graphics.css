@@ -1,0 +1,45 @@
+/* Styles of the graphics only. The page, the render script and the PNG export use this same file. */
+.g{position:relative;overflow:hidden;width:1080px;height:1350px;flex:none;font-family:"Flex Text",system-ui,sans-serif;font-weight:600;font-size:42px;line-height:1.18;letter-spacing:-.005em;text-align:left;color:var(--ink);--ink:#0b0b0c;--red:#ff3b17;--ice:#cfe9ff;--white:#fff;-webkit-font-smoothing:antialiased}
+.g *{box-sizing:border-box;margin:0}
+.g.story{height:1920px}
+.g .ph{position:relative;overflow:hidden}
+.g .ph img{position:absolute;display:block;max-width:none}
+.g .top{position:absolute;left:0;top:0}
+.g .turned{position:absolute;left:0;transform:rotate(180deg)}
+.g .at{position:absolute}
+.t{display:block;white-space:pre;font-family:"Flex Display",Impact,sans-serif;font-weight:1000;line-height:.711;letter-spacing:0;font-kerning:normal}
+.probe{position:fixed;visibility:hidden;left:0;top:0;font-size:200px;pointer-events:none}
+.g .band{position:absolute;left:0;width:1080px}
+.g.ice,.g .ice{background:var(--ice);color:var(--ink)}
+.g.red,.g .red{background:var(--red);color:var(--ink)}
+.g.ink,.g .ink{background:var(--ink);color:var(--ice)}
+.g.white,.g .white{background:#fff;color:var(--ink)}
+.g .c-red{color:var(--red)}
+.g .c-ice{color:var(--ice)}
+.g .c-ink{color:var(--ink)}
+.g .stack{display:grid;gap:18px}
+.g .ix{position:absolute;left:44px;top:0;width:126px;height:214px;padding-top:26px;display:flex;flex-direction:column;align-items:center;gap:16px;font-family:"Flex Display",sans-serif;font-variation-settings:"wght" 1000,"wdth" 80;font-size:116px;line-height:.711}
+.g .ix.turned{left:auto;right:44px;top:auto;bottom:0}
+.g .sp{display:block;width:72px;height:72px;fill:currentColor}
+.g .name{position:relative}
+.g .name .nl{position:absolute;left:0}
+.g .name .fl{position:absolute;display:block}
+.g .name .fl .sp{width:100%;height:100%}
+.g .row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;white-space:nowrap}
+.g .row>*{overflow:hidden;min-width:0}
+.g .row>.keep{flex:none}
+.g p{font-size:44px;line-height:1.2;text-wrap:balance}
+.g p.l{font-size:52px;line-height:1.14}
+.g .rule{height:8px;background:currentColor}
+.g .logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:36px;letter-spacing:-.01em;white-space:nowrap}
+.g .logo .sp{width:34px;height:34px}
+/* Brand B */
+.g.hw{font-family:"Hanken",system-ui,sans-serif;color:#1d2a30;font-weight:700}
+.g.hw .plate{position:absolute;inset:0;width:1080px;height:1350px;display:block}
+.g.hw .say{position:absolute;font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.012em;line-height:1.06}
+.g.hw svg.tail{position:absolute;left:0;top:0;width:1080px;height:1350px;fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round}
+.g.hw .tag{position:absolute;left:54px;bottom:54px;height:112px;display:flex;align-items:center;gap:26px;padding:0 44px 0 30px;border-radius:56px;background:#fff;color:#1d2a30;font-size:38px;white-space:nowrap}
+.g.hw .tag i{width:34px;height:34px;border-radius:50%;border:8px solid #1d2a30;flex:none}
+.g.hw .tag b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:42px}
+.g.hw .tag span{font-weight:600}
+.g .sp.big{width:100%;height:100%}
